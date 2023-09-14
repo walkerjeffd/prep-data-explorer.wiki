@@ -48,9 +48,7 @@ Together, these three materialized views provide the web app with a summary of a
 
 When the user selects a station and parameter, the web app retrieves the full set of `results` and associated `timeseriesresultvalues` from using the `/results` API endpoint for the `odm2.results` table. This table is queriedSee [Tables and Views](https://postgrest.org/en/stable/references/api/tables_views.html#read) for the API specification.
 
-This query (see [src/services/resultValues.ts](../blob/main/src/services/resultValues.ts)) contains a long series of parameters to
-
-1. filter the results forthe given `variablenamecv` and `unitsid` of the selected parameter, e
+This query (see [src/services/resultValues.ts](../blob/main/src/services/resultValues.ts)) contains a long series of parameters to 1) filter the `odm2.results` table for the selected station(s), parameter, and (optionally) date range, and 2) join related tables including various metadata and the `odm2.timeseriesresultvalues` table, which contains the actual measurements:
 
 ```
 GET {API_URL}/results?
