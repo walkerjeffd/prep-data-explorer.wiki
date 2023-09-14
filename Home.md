@@ -56,31 +56,31 @@ This query (see [src/services/resultValues.ts](../blob/main/src/services/resultV
 GET {API_URL}/results?
 
   ## FILTER RESULTS
-  featureaction.samplingfeatureid=in.(${stationIds})&                             # selected station(s)
-  variable.variablenamecv=eq.${encodeURIComponent(variable.variablenamecv)}&      # selected parameter
-  variable.variabletypecv=in.(Hydrology,Water quality)&                           # only include variabletypecv=Hydrology or Water Quality
-  unitsid=eq.${variable.unitsid}&                                                 # primary units of selected parameter
-  timeseriesresults.timeseriesresultvalues.qualitycodecv=neq.Bad&                 # exclude values where qualitycodecv='Bad'
-  timeseriesresults.timeseriesresultvalues.datavalue=neq.NaN$&                    # exclude NaN values
-  timeseriesresults.timeseriesresultvalues.valuedatetime=gte.${start}&            # start date (only used for bulk downloads)
-  timeseriesresults.timeseriesresultvalues.valuedatetime=lte.${end}+23:59:59.999Z # end date (only used for bulk downloads)
+  featureaction.samplingfeatureid=in.(${stationIds})&                              # selected station(s)
+  variable.variablenamecv=eq.${encodeURIComponent(variable.variablenamecv)}&       # selected parameter
+  variable.variabletypecv=in.(Hydrology,Water quality)&                            # only include variabletypecv=Hydrology or Water Quality
+  unitsid=eq.${variable.unitsid}&                                                  # primary units of selected parameter
+  timeseriesresults.timeseriesresultvalues.qualitycodecv=neq.Bad&                  # exclude values where qualitycodecv='Bad'
+  timeseriesresults.timeseriesresultvalues.datavalue=neq.NaN$&                     # exclude NaN values
+  timeseriesresults.timeseriesresultvalues.valuedatetime=gte.${start}&             # start date (only used for bulk downloads)
+  timeseriesresults.timeseriesresultvalues.valuedatetime=lte.${end}+23:59:59.999Z& # end date (only used for bulk downloads)
 
   ## SELECT COLUMNS, NESTED RELATIONS
   select=
-    *,                                                                            # all columns in odm2.results
-    variable:variables!inner(*),                                                  # join odm2.variables
-    units:units!inner(*),                                                         # join odm2.units
-    featureaction:featureactions!inner(                                           # join odm2.featureactions
+    *,                                            # all columns in odm2.results
+    variable:variables!inner(*),                  # join odm2.variables
+    units:units!inner(*),                         # join odm2.units
+    featureaction:featureactions!inner(           # join odm2.featureactions
       *,
-      samplingfeature:samplingfeatures(*),                                        # join odm2.samplingfeatures
-      action:actions(                                                             # join odm2.actions
+      samplingfeature:samplingfeatures(*),        # join odm2.samplingfeatures
+      action:actions(                             # join odm2.actions
         *,
-        method:methods(*)                                                         # join odm2.methods
+        method:methods(*)                         # join odm2.methods
       )
     ),
-    timeseriesresults(                                                            # join odm2.timeseriesresults
+    timeseriesresults(                            # join odm2.timeseriesresults
       *,
-      timeseriesresultvalues(                                                     # join odm2.timeseriesresultsvalues
+      timeseriesresultvalues(                     # join odm2.timeseriesresultsvalues
         valueid,resultid,datavalue,valuedatetime,valuedatetimeutcoffset,censorcodecv
       )
     )
